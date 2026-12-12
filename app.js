@@ -103,6 +103,7 @@ $("play").onclick = async () => {
     EJS_gameUrl: file,
     EJS_pathtodata: "https://cdn.emulatorjs.org/4.2.3/data/",
     EJS_startOnLoaded: true,
+    EJS_Buttons: { exitEmulation: false },
     EJS_onGameStart: () => setTimeout(() => {
       const local = readSave();
       if (cloud.data) {
@@ -127,6 +128,13 @@ $("play").onclick = async () => {
 };
 
 $("sync").onclick = push;
+$("exit").onclick = async () => {
+  while (busy) await new Promise(done => setTimeout(done, 200));
+  await push();
+  const bytes = readSave();
+  if (bytes && toB64(bytes) !== lastSynced && !confirm("Your latest save has not synced. Leave anyway?")) return;
+  location.reload();
+};
 $("backup").onclick = () => { const b = readSave(); b ? download(b, "game.sav") : say("No save yet. Save inside the game first."); };
 $("import").onchange = async e => {
   const file = e.target.files[0];
