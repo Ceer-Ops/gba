@@ -1,10 +1,10 @@
 # GBA with cross-device saves
 
-Play your own GBA games in a browser on PC and phone, with saves synced through your private GitHub repo.
+A browser front-end for running your own GBA games on PC and phone, with save files synced through your private GitHub repo.
 
 **Play:** https://ceer-ops.github.io/gba/
 
-No games are included. Use copies made from cartridges you own, and do not share them.
+No games or emulator cores are bundled here. Only supply ROMs you legally own and do not distribute them.
 
 ## Set up (once)
 1. Create a **private** repo named `gba-saves` and tick **Add a README**.
@@ -33,9 +33,9 @@ To bring in old progress, start the game and use **Import an old save** (`.sav` 
 Phones get touch buttons. Controllers work too. Remap from the controller icon in the emulator bar.
 
 ## Your token and privacy
-Your token is saved in your browser and used to reach your repo. The code of this site, and the emulator it loads, run on the same page, so only use it if you trust them. Limit the token to `gba-saves`, and **Log out** on shared devices. If it leaks, delete it on GitHub. You can also copy these files into your own repo and run your own site.
+Your token is stored locally in your browser and used to talk to your repo. The wrapper code and any third-party emulator script it loads run in the same page context, so only use it if you trust them. Scope the token to `gba-saves`, and **Log out** on shared devices. If it leaks, revoke it on GitHub.
 
 Never upload tokens or game files to a public repo.
 
 ## Credits
-Emulation by [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS).
+Front-end wrapper (`index.html`, `app.js`, `library.js`) by the repo owner; all rights reserved unless a `LICENSE` file is added[cite: 1, 2]. Emulation powered externally by [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS)[cite: 2].
