@@ -2,30 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2463">
 <title>My GBA</title>
 <style>
-  body { margin:0; background:#2b2463; color:#f1efff; font:16px/1.5 system-ui, sans-serif; }
-  main { max-width:720px; margin:auto; padding:16px; }
-  h1 { font-size:1.6rem; margin:0 0 12px; }
-  label { display:block; margin:12px 0; }
-  input, button { font:inherit; max-width:100%; }
-  button { background:#c9c3f5; color:#1c1746; border:0; border-radius:20px; padding:8px 18px; }
-  #screen { width:100%; aspect-ratio:3/2; background:#000; border-radius:8px; }
-  #status { min-height:1.5em; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:#1b1740 radial-gradient(circle at top, #463a96, #1b1740 70%) fixed; color:#f1efff; font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:860px; margin:auto; padding:max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  h1 { margin:0 0 16px; text-align:center; font-size:2rem; font-style:italic; font-weight:800; }
+  #setup, #tools { background:#2f2870; border:1px solid #5a4fb0; border-radius:18px 18px 36px 18px; padding:20px; }
+  #setup { max-width:440px; margin:auto; }
+  label { display:block; margin-bottom:14px; font-weight:600; }
+  input { display:block; width:100%; margin-top:4px; padding:11px 12px; font:inherit; color:#f1efff; background:#1b1740; border:1px solid #6d62c4; border-radius:10px; }
+  input::file-selector-button { font:inherit; margin-right:10px; border:0; border-radius:8px; padding:4px 10px; background:#c9c3f5; color:#1c1746; }
+  button { min-height:46px; padding:10px 22px; font:inherit; font-weight:700; color:#1c1746; background:#c9c3f5; border:0; border-radius:24px; box-shadow:0 4px 0 #7d71cf; cursor:pointer; }
+  button:active { transform:translateY(3px); box-shadow:0 1px 0 #7d71cf; }
+  :focus-visible { outline:3px solid #ffd75e; outline-offset:2px; }
+  #play { width:100%; background:#ffd75e; box-shadow:0 4px 0 #b8912a; }
+  #status { min-height:1.5em; text-align:center; margin:14px 0; }
+  #screen { width:100%; max-width:calc(75vh * 1.5); margin:auto; aspect-ratio:3/2; background:#000; border:8px solid #4a3fa0; border-radius:16px 16px 40px 16px; overflow:hidden; }
+  #tools { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:14px; }
+  #tools label { flex:1 1 260px; margin:0; font-size:.9rem; }
   [hidden] { display:none !important; }
+  @media (max-width:600px) {
+    main { padding-left:8px; padding-right:8px; }
+    #screen { aspect-ratio:auto; height:65vh; height:65dvh; border-width:4px; }
+    #tools button { flex:1; }
+  }
+  @media (orientation:landscape) and (max-height:500px) {
+    h1 { display:none; }
+    main { max-width:none; padding-top:0; padding-bottom:8px; }
+    #screen { max-width:none; aspect-ratio:auto; height:100vh; height:100dvh; border:0; border-radius:0; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>My GBA</h1>
   <div id="setup">
-    <label>Private save repo <input id="repo" placeholder="yourname/gba-saves"></label>
+    <label>Private save repo <input id="repo" placeholder="yourname/gba-saves" autocapitalize="off" spellcheck="false"></label>
     <label>GitHub token <input id="key" type="password"></label>
     <label>Game file (.gba) <input id="rom" type="file" accept=".gba"></label>
     <button id="play">Play</button>
   </div>
-  <p id="status"></p>
+  <p id="status" role="status"></p>
   <div id="screen" hidden><div id="game"></div></div>
   <div id="tools" hidden>
     <button id="sync">Sync now</button>
