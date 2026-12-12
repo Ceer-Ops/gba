@@ -83,6 +83,9 @@ async function push() {
 $("play").onclick = async () => {
   const file = $("rom").files[0];
   if (!file || !$("key").value || !$("repo").value) return say("Enter your repo and token and pick a game file.");
+  const head = new Uint8Array(await file.slice(0, 192).arrayBuffer());
+  // Every real GBA game has the value 0x96 at byte 0xB2 of its header.
+  if (head[0xB2] !== 0x96) return say("This is not a valid .gba game (" + file.size + " bytes, starts with " + [...head.slice(0, 4)].join(" ") + "). Unzip it or dump it again.");
   const hash = await crypto.subtle.digest("SHA-1", await file.arrayBuffer());
   id = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
 
@@ -100,7 +103,7 @@ $("play").onclick = async () => {
     EJS_player: "#game",
     EJS_core: "gba",
     EJS_gameName: id,
-    EJS_gameUrl: file,
+    EJS_gameUrl: new File([file], id + ".gba"),
     EJS_pathtodata: "https://cdn.emulatorjs.org/4.2.3/data/",
     EJS_startOnLoaded: true,
     EJS_Buttons: { exitEmulation: false },
