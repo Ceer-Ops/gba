@@ -34,6 +34,10 @@
     main { max-width:none; padding-top:0; padding-bottom:8px; }
     #screen { max-width:none; aspect-ratio:auto; height:100vh; height:100dvh; border:0; border-radius:0; }
   }
+  #library { list-style:none; padding:0; margin:0; }
+  #library li { display:flex; gap:8px; margin-bottom:12px; }
+  #library button:first-child { flex:1; min-width:0; overflow-wrap:anywhere; text-align:left; }
+  #library button:last-child { font-size:.8rem; padding:8px 14px; }
 </style>
 </head>
 <body>
@@ -42,7 +46,8 @@
   <div id="setup">
     <label>Private save repo <input id="repo" placeholder="yourname/gba-saves" autocapitalize="off" spellcheck="false"></label>
     <label>GitHub token <input id="key" type="password"></label>
-    <label>Game file (.gba) <input id="rom" type="file" accept=".gba"></label>
+    <ul id="library" aria-label="Your games"></ul>
+    <label>Add a game (.gba) <input id="rom" type="file" accept=".gba"></label>
     <button id="play">Play</button>
   </div>
   <p id="status" role="status"></p>
@@ -54,5 +59,6 @@
   </div>
 </main>
 <script src="app.js"></script>
+<script src="library.js"></script>
 </body>
 </html>
