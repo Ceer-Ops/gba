@@ -44,7 +44,6 @@
   };
 
   async function show() {
-    if (!el("repo").value || !el("key").value) return;
     await checkPrivate();
     const res = await gh("/contents/roms");
     if (!res.ok && res.status !== 404) throw await fail(res);
@@ -77,6 +76,9 @@
       );
       return row;
     }));
+    el("login").hidden = true;
+    el("shelf").hidden = false;
+    note(games.length ? "Tap a game to play." : "No games yet. Add one below.");
   }
 
   async function add(file) {
@@ -98,10 +100,19 @@
 
   const report = e => note("Library: " + e.message);
   input.addEventListener("change", () => {
-    if (!input.files[0]) return;
-    if (!el("repo").value || !el("key").value) return note("Enter your repo and token first, then pick the game again.");
-    add(input.files[0]).catch(report);
+    // play() also sets this input, but does not fire "change".
+    if (input.files[0]) add(input.files[0]).catch(report);
   });
-  for (const id of ["repo", "key"]) el(id).addEventListener("change", () => show().catch(report));
-  show().catch(report);
+  async function login() {
+    if (!el("repo").value || !el("key").value) return note("Enter your repo and token.");
+    note("Logging in...");
+    await show();
+    for (const id of ["repo", "key"]) localStorage.setItem(id, el(id).value.trim());
+  }
+  el("signin").onclick = () => login().catch(report);
+  el("logout").onclick = () => {
+    localStorage.removeItem("key");
+    location.reload();
+  };
+  if (el("repo").value && el("key").value) login().catch(report);
 })();
