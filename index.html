@@ -38,6 +38,15 @@
   #library li { display:flex; gap:8px; margin-bottom:12px; }
   #library button:first-child { flex:1; min-width:0; overflow-wrap:anywhere; text-align:left; }
   #library button:last-child { font-size:.8rem; padding:8px 14px; }
+  /* Steam-style shelf */
+  body { background:#141a26; }
+  #setup:has(#shelf:not([hidden])) { max-width:none; background:none; border:0; padding:0; }
+  #library { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:14px; margin:16px 0; }
+  #library li { display:block; position:relative; margin:0; }
+  #library .cover { display:flex; align-items:flex-end; width:100%; aspect-ratio:2/3; padding:14px 12px; border-radius:6px; font-size:1.05rem; line-height:1.25; color:#fff; text-align:left; text-shadow:0 1px 3px #000; box-shadow:0 6px 14px #0008; background:linear-gradient(160deg, hsl(var(--hue) 60% 45%), hsl(var(--hue) 55% 14%)); transition:transform .15s; }
+  #library .cover:hover, #library .cover:focus-visible { transform:scale(1.04); }
+  #library .remove { position:absolute; top:6px; right:6px; min-height:32px; width:32px; padding:0; font-size:1.1rem; color:#fff; background:#000a; box-shadow:none; }
+  #library li[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -50,6 +59,7 @@
       <button id="signin">Log in</button>
     </div>
     <div id="shelf" hidden>
+      <input id="search" type="search" placeholder="Search your library" aria-label="Search your library">
       <ul id="library" aria-label="Your games"></ul>
       <label>Add a game (.gba) <input id="rom" type="file" accept=".gba"></label>
       <button id="logout">Log out</button>
@@ -65,7 +75,7 @@
     <label>Import an old save (.sav or .srm) <input id="import" type="file" accept=".sav,.srm"></label>
   </div>
 </main>
-<script src="app.js?v=3"></script>
-<script src="library.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="library.js?v=4"></script>
 </body>
 </html>
