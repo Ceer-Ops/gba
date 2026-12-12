@@ -80,7 +80,7 @@ async function push() {
   busy = false;
 }
 
-$("play").onclick = async () => {
+async function start() {
   const file = $("rom").files[0];
   if (!file || !$("key").value || !$("repo").value) return say("Enter your repo and token and pick a game file.");
   const head = new Uint8Array(await file.slice(0, 192).arrayBuffer());
@@ -128,6 +128,14 @@ $("play").onclick = async () => {
   const script = document.createElement("script");
   script.src = window.EJS_pathtodata + "loader.js";
   document.body.append(script);
+}
+
+let starting = false;
+$("play").onclick = async () => {
+  if (starting) return; // ignore extra taps
+  starting = true;
+  try { await start(); }
+  finally { if (!$("setup").hidden) starting = false; } // allow a retry if it did not start
 };
 
 $("sync").onclick = push;
