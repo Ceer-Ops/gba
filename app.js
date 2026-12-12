@@ -31,7 +31,7 @@ function writeSave(bytes) {
 const gh = (path, options = {}) => fetch("https://api.github.com/repos/" + $("repo").value.trim() + path, {
   ...options,
   cache: "no-store",
-  headers: { Authorization: "Bearer " + $("key").value.trim(), Accept: "application/vnd.github+json" }
+  headers: { Authorization: "Bearer " + $("key").value.trim(), Accept: "application/vnd.github+json", ...options.headers }
 });
 const fail = async res => Object.assign(new Error((await res.json()).message), { status: res.status });
 
