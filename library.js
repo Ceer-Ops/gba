@@ -74,8 +74,20 @@
           await show();
         })
       );
+      const [cover, remove] = row.children;
+      const title = cover.textContent.replace(/\s*[\(\[].*?[\)\]]/g, "").trim() || cover.textContent;
+      cover.textContent = title;
+      cover.className = "cover";
+      cover.style.setProperty("--hue", parseInt(game.sha.slice(0, 4), 16) % 360);
+      remove.className = "remove";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Remove " + title);
+      row.dataset.title = title.toLowerCase();
       return row;
     }));
+    el("search").oninput = () => {
+      for (const row of list.children) row.hidden = !row.dataset.title.includes(el("search").value.toLowerCase());
+    };
     el("login").hidden = true;
     el("shelf").hidden = false;
     note(games.length ? "Tap a game to play." : "No games yet. Add one below.");
