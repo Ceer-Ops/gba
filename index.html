@@ -18,7 +18,7 @@
   button { min-height:46px; padding:10px 22px; font:inherit; font-weight:700; color:#1c1746; background:#c9c3f5; border:0; border-radius:24px; box-shadow:0 4px 0 #7d71cf; cursor:pointer; }
   button:active { transform:translateY(3px); box-shadow:0 1px 0 #7d71cf; }
   :focus-visible { outline:3px solid #ffd75e; outline-offset:2px; }
-  #play { width:100%; background:#ffd75e; box-shadow:0 4px 0 #b8912a; }
+  #signin { width:100%; background:#ffd75e; box-shadow:0 4px 0 #b8912a; }
   #status { min-height:1.5em; text-align:center; margin:14px 0; }
   #screen { width:100%; max-width:calc(75vh * 1.5); margin:auto; aspect-ratio:3/2; background:#000; border:8px solid #4a3fa0; border-radius:16px 16px 40px 16px; overflow:hidden; }
   #tools { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:14px; }
@@ -44,21 +44,28 @@
 <main>
   <h1>My GBA</h1>
   <div id="setup">
-    <label>Private save repo <input id="repo" placeholder="yourname/gba-saves" autocapitalize="off" spellcheck="false"></label>
-    <label>GitHub token <input id="key" type="password"></label>
-    <ul id="library" aria-label="Your games"></ul>
-    <label>Add a game (.gba) <input id="rom" type="file" accept=".gba"></label>
-    <button id="play">Play</button>
+    <div id="login">
+      <label>Private save repo <input id="repo" placeholder="yourname/gba-saves" autocapitalize="off" spellcheck="false"></label>
+      <label>GitHub token <input id="key" type="password"></label>
+      <button id="signin">Log in</button>
+    </div>
+    <div id="shelf" hidden>
+      <ul id="library" aria-label="Your games"></ul>
+      <label>Add a game (.gba) <input id="rom" type="file" accept=".gba"></label>
+      <button id="logout">Log out</button>
+    </div>
+    <button id="play" hidden>Play</button>
   </div>
   <p id="status" role="status"></p>
   <div id="screen" hidden><div id="game"></div></div>
   <div id="tools" hidden>
+    <button id="exit">Back to library</button>
     <button id="sync">Sync now</button>
     <button id="backup">Download save</button>
     <label>Import an old save (.sav or .srm) <input id="import" type="file" accept=".sav,.srm"></label>
   </div>
 </main>
-<script src="app.js"></script>
-<script src="library.js"></script>
+<script src="app.js?v=3"></script>
+<script src="library.js?v=3"></script>
 </body>
 </html>
