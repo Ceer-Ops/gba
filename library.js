@@ -53,7 +53,7 @@
       row.append(
         button(game.name.replace(/\.gba$/i, ""), async () => {
           let saved = await cache("readonly", s => s.get(game.sha)).catch(() => null);
-          if (!saved) {
+          if (!saved || saved.size !== game.size) {
             note("Downloading game...");
             const raw = await gh(path(game.name), { headers: {
               Authorization: "Bearer " + el("key").value.trim(),
