@@ -39,7 +39,7 @@
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = text;
-    b.onclick = () => action().catch(e => note("Library: " + e.message));
+    b.onclick = () => action().catch(e => { list.inert = false; note("Library: " + e.message); });
     return b;
   };
 
@@ -52,6 +52,8 @@
       const row = document.createElement("li");
       row.append(
         button(game.name.replace(/\.gba$/i, ""), async () => {
+          if (list.inert) return;
+          list.inert = true; // one game at a time
           let saved = await cache("readonly", s => s.get(game.sha)).catch(() => null);
           if (!saved || saved.size !== game.size) {
             note("Downloading game...");
@@ -64,6 +66,7 @@
             await cache("readwrite", s => s.put(saved, game.sha)).catch(() => {});
           }
           play(saved);
+          list.inert = false;
         }),
         button("Remove", async () => {
           if (!confirm("Remove this game from your library? Your save is kept.")) return;
@@ -126,5 +129,9 @@
     localStorage.removeItem("key");
     location.reload();
   };
-  if (el("repo").value && el("key").value) login().catch(report);
+  if (el("repo").value && el("key").value) {
+    // Already logged in: go straight to the library without showing the form.
+    el("login").hidden = true;
+    login().catch(e => { el("login").hidden = false; report(e); });
+  }
 })();
