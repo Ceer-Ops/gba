@@ -47,6 +47,15 @@
   #library .cover:hover, #library .cover:focus-visible { transform:scale(1.04); }
   #library .remove { position:absolute; top:6px; right:6px; min-height:32px; width:32px; padding:0; font-size:1.1rem; color:#fff; background:#000a; box-shadow:none; }
   #library li[hidden] { display:none; }
+  /* Phone player and full screen */
+  #unfull { display:none; position:absolute; top:max(6px, env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:10000; min-height:34px; padding:2px 14px; opacity:.6; box-shadow:none; }
+  @media (max-width:900px) and (pointer:coarse) {
+    #screen { max-width:none; aspect-ratio:auto; height:calc(100vh - 90px); height:calc(100dvh - 90px); min-height:280px; border:0; border-radius:0; overflow:visible; }
+    body:has(#screen:not([hidden])) h1 { display:none; }
+  }
+  body.full { overflow:hidden; }
+  body.full #screen { position:fixed; inset:0; z-index:9999; width:100%; height:100%; max-width:none; aspect-ratio:auto; margin:0; border:0; border-radius:0; overflow:visible; }
+  body.full #unfull { display:block; }
 </style>
 </head>
 <body>
@@ -67,8 +76,9 @@
     <button id="play" hidden>Play</button>
   </div>
   <p id="status" role="status"></p>
-  <div id="screen" hidden><div id="game"></div></div>
+  <div id="screen" hidden><div id="game"></div><button id="unfull" aria-label="Exit full screen">✕</button></div>
   <div id="tools" hidden>
+    <button id="full">Full screen</button>
     <button id="exit">Back to library</button>
     <button id="sync">Sync now</button>
     <button id="backup">Download save</button>
@@ -77,5 +87,21 @@
 </main>
 <script src="app.js?v=8"></script>
 <script src="library.js?v=8"></script>
+<script>
+  // CSS fills the page everywhere; real full screen and rotation are used where the phone allows it.
+  async function setFull(on) {
+    document.body.classList.toggle("full", on);
+    try {
+      if (on) {
+        await document.documentElement.requestFullscreen();
+        await screen.orientation.lock("landscape");
+      } else if (document.fullscreenElement) await document.exitFullscreen();
+    } catch {}
+    window.dispatchEvent(new Event("resize"));
+  }
+  document.getElementById("full").onclick = () => setFull(true);
+  document.getElementById("unfull").onclick = () => setFull(false);
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
+</script>
 </body>
 </html>
